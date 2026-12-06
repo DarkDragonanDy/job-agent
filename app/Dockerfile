@@ -20,5 +20,7 @@ USER appuser
 
 EXPOSE 5000
 
-# Claude web search can take up to a minute, hence the long timeout
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--timeout", "180", "app:create_app()"]
+# Claude web search can take a minute or more: threads keep other pages responsive
+# while a search is running, and the long timeout lets the search finish.
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "8", \
+     "--timeout", "180", "--access-logfile", "-", "app:create_app()"]

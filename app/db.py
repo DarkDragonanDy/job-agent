@@ -55,8 +55,9 @@ def init_db(retries: int = 30, delay: float = 2.0):
                 conn.execute(SCHEMA)
             log.info("Database ready")
             return
-        except psycopg.OperationalError:
-            log.info("Waiting for database (attempt %d/%d)", attempt, retries)
+        except psycopg.OperationalError as err:
+            log.warning("Database not ready (attempt %d/%d): %s",
+                        attempt, retries, str(err).strip())
             time.sleep(delay)
     raise RuntimeError("Database is not reachable")
 
