@@ -1,0 +1,20 @@
+[
+  {"company": "Demo Robotics", "title": "Junior Software Engineer", "location": "Remote (US)", "job_type": "full-time",
+   "salary": "$95,000 - $115,000", "url": "https://example.com/jobs/1",
+   "description": "Build internal tools in Python and React. Docker and PostgreSQL experience is a plus."},
+  {"company": "Sample Health", "title": "Full-Stack Developer (New Grad)", "location": "New York, NY", "job_type": "full-time",
+   "salary": null, "url": "https://example.com/jobs/2",
+   "description": "TypeScript, Node.js and React on a patient-facing web app. REST APIs and Git required."},
+  {"company": "Test Fintech", "title": "AI Engineer", "location": "Remote", "job_type": "full-time",
+   "salary": "$120,000 - $140,000", "url": "https://example.com/jobs/3",
+   "description": "Build LLM agents with the Claude API, prompt engineering and Python backend services."},
+  {"company": "Placeholder Logistics", "title": "Data Engineer Intern", "location": "Tampa, FL", "job_type": "part-time",
+   "salary": "$30/hour", "url": "https://example.com/jobs/4",
+   "description": "SQL, Python and Elasticsearch pipelines for shipment data."},
+  {"company": "Mock Media", "title": "Senior Java Engineer", "location": "Austin, TX", "job_type": "full-time",
+   "salary": null, "url": "https://example.com/jobs/5",
+   "description": "8+ years of Java and distributed systems. Kubernetes required."},
+  {"company": "Example Studio", "title": "Frontend Developer (Contract)", "location": "Remote", "job_type": "contract",
+   "salary": "$60/hour", "url": "https://example.com/jobs/6",
+   "description": "Next.js and TypeScript UI work, Figma handoff, 6-month contract."}
+]

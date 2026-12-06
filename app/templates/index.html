@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Job Agent</h1>
+<p class="muted">Describe the job in your own words. Filters are optional. Source: <b>{{ source }}</b></p>
+
+<form class="card" method="post" action="/search" onsubmit="this.querySelector('button').textContent='Searching... (up to a minute)'">
+  <input type="text" name="query" required placeholder="e.g. junior full-stack React TypeScript, AI startup, visa sponsorship">
+  <div class="row">
+    <input type="text" name="city" placeholder="City (optional)">
+    <label><input type="checkbox" name="remote"> Remote only</label>
+    <select name="job_type">
+      <option value="">Any type</option>
+      <option value="full-time">Full-time</option>
+      <option value="part-time">Part-time</option>
+      <option value="contract">Contract</option>
+    </select>
+  </div>
+  <button type="submit">Search</button>
+</form>
+
+<h2>Recent searches</h2>
+{% if searches %}
+<table>
+  <tr><th>#</th><th>Query</th><th>Filters</th><th>Jobs</th><th>When</th></tr>
+  {% for s in searches %}
+  <tr>
+    <td><a href="/searches/{{ s.id }}">{{ s.id }}</a></td>
+    <td><a href="/searches/{{ s.id }}">{{ s.query }}</a></td>
+    <td class="muted">{{ s.city or '' }}{% if s.remote %} remote{% endif %} {{ s.job_type }}</td>
+    <td>{{ s.job_count }}</td>
+    <td class="muted">{{ s.created_at.strftime('%b %d, %H:%M') }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="muted">No searches yet.</p>
+{% endif %}
+{% endblock %}

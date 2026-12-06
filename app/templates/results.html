@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ search.query }} - Job Agent{% endblock %}
+{% block content %}
+<p><a href="/">&larr; New search</a></p>
+<h1>{{ search.query }}</h1>
+<p class="muted">{{ jobs|length }} jobs &middot; source: {{ search.source }}
+  {% if search.city %}&middot; {{ search.city }}{% endif %}
+  {% if search.remote %}&middot; remote{% endif %}
+  {% if search.job_type %}&middot; {{ search.job_type }}{% endif %}</p>
+
+{% if jobs %}
+<table>
+  <tr><th>Score</th><th>Company</th><th>Position</th><th>Salary</th><th>Location</th></tr>
+  {% for j in jobs %}
+  {% set cls = 'high' if (j.score or 0) >= 70 else ('mid' if (j.score or 0) >= 40 else 'low') %}
+  <tr>
+    <td><span class="score {{ cls }}" title="{{ j.score_reason }}">{{ j.score if j.score is not none else '–' }}</span></td>
+    <td>{{ j.company }}</td>
+    <td><a href="{{ j.url }}" target="_blank" rel="noopener">{{ j.title }}</a>
+        <div class="muted" style="font-size:13px">{{ j.score_reason }}</div></td>
+    <td>{{ j.salary or '—' }}</td>
+    <td class="muted">{{ j.location }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+{% if search.source == "mock" %}
+<p class="muted">Demo mode: searching only 6 sample jobs. Set ANTHROPIC_API_KEY to search the real web.</p>
+{% else %}
+<p class="muted">Nothing found. Try a broader query.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

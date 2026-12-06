@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Job Agent{% endblock %}</title>
+  <style>
+    :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#2b59c3; --bg:#fafafa; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.5 -apple-system, system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+    main { max-width: 1000px; margin: 0 auto; padding: 32px 20px; }
+    h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin-top: 32px; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+    input[type=text], select { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+    .row { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:12px; margin-top:12px; align-items:center; }
+    button { margin-top:16px; padding:10px 20px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:13px; color:var(--muted); font-weight:600; }
+    .score { display:inline-block; min-width:42px; text-align:center; padding:2px 8px; border-radius:999px; font-weight:600; }
+    .high { background:#e3f4e8; color:#1e7a3c; } .mid { background:#fff4d6; color:#8a6100; } .low { background:#f2f2f4; color:var(--muted); }
+  </style>
+</head>
+<body><main>{% block content %}{% endblock %}</main></body>
+</html>

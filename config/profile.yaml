@@ -1,0 +1,29 @@
+# Candidate profile used by the match agent.
+# This file is public in the repo: skills only, no contacts or visa details.
+
+
+target_roles:
+  - Software Engineer
+  - Full-Stack Engineer
+  - AI Engineer
+
+level: new grad   # Bachelor's in Computer Science, Dec 2026
+
+skills:
+  - Python
+  - JavaScript
+  - TypeScript
+  - React
+  - Next.js
+  - Node.js
+  - Java
+  - C#
+  - PostgreSQL
+  - MongoDB
+  - Firebase
+  - Docker
+  - Git
+  - REST APIs
+  - Elasticsearch
+  - Claude API
+  - prompt engineering
