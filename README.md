@@ -1,5 +1,7 @@
 # Job Agent
 
+[![CI/CD](https://github.com/DarkDragonanDy/job-agent/actions/workflows/deploy.yml/badge.svg)](https://github.com/DarkDragonanDy/job-agent/actions/workflows/deploy.yml)
+
 **Assignment option:** Option 6, own use case.
 
 A small job search app deployed with Terraform and Docker. You describe the job you want in plain words, with optional city, remote and employment-type filters. A search agent (Claude API with web search) finds open postings, and a match agent scores each one from 0 to 100 against a candidate profile. Searches and results are saved in PostgreSQL.
@@ -65,9 +67,18 @@ terraform plan       # expected: No changes
 terraform destroy
 ```
 
+## CI/CD (GitHub Actions)
+
+The workflow `.github/workflows/deploy.yml` runs on every push and pull request to `main`, and can be started by hand from the Actions tab (`workflow_dispatch`). It uses a GitHub-hosted `ubuntu-latest` runner, which already has Docker, so Terraform deploys the containers right on the runner.
+
+Steps: checkout, install Terraform, `docker build`, `terraform init`, `fmt -check`, `validate`, `plan`, `apply`, `./test.sh --persistence`, then `terraform plan -detailed-exitcode` to check for drift. `terraform destroy` always runs at the end, even if a step failed.
+
+Setup: add a repository secret `DB_PASSWORD` (Settings → Secrets and variables → Actions). The workflow passes it to Terraform as `TF_VAR_db_password`. No Anthropic key is used in CI, so the app runs in demo mode.
+
 ## Layout
 
 ```
+.github/workflows/  deploy.yml (CI/CD pipeline)
 app/          Flask app, agents, templates, Dockerfile
 config/       profile.yaml used by the match agent
 terraform/    main.tf (Docker provider: network, volume, images, containers)
